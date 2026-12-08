@@ -308,6 +308,12 @@
     .opt input:checked + label .dot::after { transform: scale(1); }
     .opt.multi .dot { border-radius: 6px; }
     .opt.multi .dot::after { border-radius: 2px; }
+    /* Ranking (P4): etiqueta a la izquierda, selector de puesto a la derecha */
+    .opts.ranking { gap: 8px; }
+    .opt.rank-row { display: flex; align-items: center; gap: 10px; }
+    .opt.rank-row label { flex: 1; }
+    .opt.rank-row .rank-sel { width: 118px; flex: 0 0 auto; padding: 10px 8px; font-weight: 700; text-align: center; }
+    @media (max-width: 480px) { .opt.rank-row { flex-direction: column; align-items: stretch; } .opt.rank-row .rank-sel { width: 100%; } }
     .field-input, textarea.field-input {
       width: 100%; padding: 12px 14px; border: 1.5px solid var(--border-2); border-radius: 10px; font: inherit; color: var(--text); background: #fff;
     }
@@ -690,7 +696,7 @@
       <div class="wrap">
         <div class="sec-head"><span class="sec-num">04</span><h3>Metodología y Análisis Cuantitativo (Muestra n = 260)</h3></div>
         <article class="card card-pad">
-          <p>Se empleó una metodología <strong>mixta (cuantitativa y cualitativa)</strong>. En el componente cuantitativo se aplicará un cuestionario estructurado a una muestra de <strong>260 personas</strong> (87 en Galaxia Cuautitlán, 87 en Bosques y 86 en Villas Xaltipa) de la comunidad Krea que aún no cuentan con cisterna instalada —verificadas con dos preguntas de filtro al inicio del instrumento—, con un nivel de confianza del 95% y margen de error máximo de ±6.0 puntos porcentuales.</p>
+          <p>Se empleó una metodología <strong>mixta (cuantitativa y cualitativa)</strong>. En el componente cuantitativo se aplicará un cuestionario estructurado a una muestra de <strong>260 personas</strong> (87 en Galaxia Cuautitlán, 87 en Bosques y 86 en Villas Xaltipa) propietarios de vivienda que aún no cuentan con cisterna instalada —verificados con dos preguntas de filtro al inicio del instrumento (tenencia de la vivienda y cisterna instalada)—, con un nivel de confianza del 95% y margen de error máximo de ±6.0 puntos porcentuales.</p>
         </article>
         <div class="callout info">
           <p><strong>Tabulación en vivo.</strong> Los datos captados con el cuestionario en línea se tabulan automáticamente en la pestaña <a href="#resultados">Resultados</a>, donde cada indicador se compara contra el valor esperado por el protocolo para medir la desviación.</p>
@@ -710,9 +716,9 @@
               </thead>
               <tbody>
                 <tr><td><strong>1. Presenta escasez o baja presión de agua</strong></td><td class="c">88.5% (77)</td><td class="c">83.9% (73)</td><td class="c">80.2% (69)</td><td class="c"><strong>84.2%</strong><div class="mini"><span class="mini-fill gold" style="--w:84.2%"></span></div></td></tr>
-                <tr><td><strong>2. Valora la rapidez de obra como factor #1</strong></td><td class="c">85.1% (74)</td><td class="c">80.5% (70)</td><td class="c">76.7% (66)</td><td class="c"><strong>80.8%</strong><div class="mini"><span class="mini-fill gold" style="--w:80.8%"></span></div></td></tr>
-                <tr><td><strong>3. Acepta ajuste tarifario 2027 ($63,000 MXN)</strong></td><td class="c">74.7% (65)</td><td class="c">70.1% (61)</td><td class="c">66.3% (57)</td><td class="c"><strong>70.4%</strong><div class="mini"><span class="mini-fill gold" style="--w:70.4%"></span></div></td></tr>
-                <tr><td><strong>4. Interés alto en cisterna concreto 4,800 L</strong></td><td class="c">70.1% (61)</td><td class="c">65.5% (57)</td><td class="c">60.5% (52)</td><td class="c"><strong>65.4%</strong><div class="mini"><span class="mini-fill gold" style="--w:65.4%"></span></div></td></tr>
+                <tr><td><strong>2. Ubica la rapidez de obra como atributo #1 (P4)</strong></td><td class="c">85.1% (74)</td><td class="c">80.5% (70)</td><td class="c">76.7% (66)</td><td class="c"><strong>80.8%</strong><div class="mini"><span class="mini-fill gold" style="--w:80.8%"></span></div></td></tr>
+                <tr><td><strong>3. Probable comprador del paquete a $63,000 MXN (P8)</strong></td><td class="c">74.7% (65)</td><td class="c">70.1% (61)</td><td class="c">66.3% (57)</td><td class="c"><strong>70.4%</strong><div class="mini"><span class="mini-fill gold" style="--w:70.4%"></span></div></td></tr>
+                <tr><td><strong>4. Probable adquisición de cisterna en 6 meses (P6)</strong></td><td class="c">70.1% (61)</td><td class="c">65.5% (57)</td><td class="c">60.5% (52)</td><td class="c"><strong>65.4%</strong><div class="mini"><span class="mini-fill gold" style="--w:65.4%"></span></div></td></tr>
                 <tr><td><strong>5. Freno actual: falta de liquidez o presupuesto</strong></td><td class="c">65.5% (57)</td><td class="c">60.9% (53)</td><td class="c">57.0% (49)</td><td class="c"><strong>61.2%</strong><div class="mini"><span class="mini-fill gold" style="--w:61.2%"></span></div></td></tr>
                 <tr><td><strong>6. Aceptaría el paquete con pago a 3 MSI</strong></td><td class="c">59.8% (52)</td><td class="c">55.2% (48)</td><td class="c">52.3% (45)</td><td class="c"><strong>55.8%</strong><div class="mini"><span class="mini-fill gold" style="--w:55.8%"></span></div></td></tr>
               </tbody>
@@ -914,9 +920,9 @@
     sync: { pollSeconds: 20 },        // frecuencia de sincronización cuando hay endpoint
 
     survey: {
-      version: 2,
+      version: 3,
       title: 'Encuesta de investigación de mercados — OROMEX',
-      intro: 'Estudio académico del Instituto Universitario en Formación Integral (UFI), Licenciatura en Negocios Internacionales, Grupo 401. Buscamos conocer la opinión de la comunidad Krea sobre el abasto de agua y las cisternas prefabricadas de concreto.',
+      intro: 'Estudio académico del Instituto Universitario en Formación Integral (UFI), Licenciatura en Negocios Internacionales, Grupo 401. Buscamos conocer la opinión de los propietarios de vivienda sobre el abasto de agua y las cisternas prefabricadas de concreto.',
       privacyNotice: [
         '<b>Aviso de privacidad.</b> Responsable: OROMEX · Investigación de Mercados, UFI Grupo 401. Finalidad: este estudio capta datos de contacto (nombre, edad, sexo, teléfono, correo y colonia) únicamente para validar la encuesta y fines estadísticos del proyecto académico.',
         'Los datos se tratan conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP). No se comparten ni se venden a terceros.',
@@ -934,14 +940,14 @@
          en `passWith`, el asistente termina con una pantalla de agradecimiento y la
          respuesta NO se cuenta en la muestra (se descarta automáticamente). */
       filterQuestions: ['f1', 'f2'],
-      filterPass: { f1: ['si'], f2: ['no'] },
+      filterPass: { f1: ['propia'], f2: ['no'] },
 
       questions: [
-        { id: 'f1', type: 'single', filter: true, layout: 'list', label: 'Filtro F1 · Comunidad Krea',
-          text: '¿Formas parte de la comunidad Krea?',
+        { id: 'f1', type: 'single', filter: true, layout: 'list', label: 'Filtro F1 · Tenencia de la vivienda',
+          text: 'La vivienda que habitas actualmente es:',
           options: [
-            { value: 'si', label: 'Sí' },
-            { value: 'no', label: 'No' }
+            { value: 'propia',   label: 'Propia' },
+            { value: 'rentada',  label: 'Rentada / Prestada' }
           ] },
         { id: 'f2', type: 'single', filter: true, layout: 'list', label: 'Filtro F2 · Cisterna instalada',
           text: '¿Actualmente cuentas con una cisterna instalada en tu casa?',
@@ -953,8 +959,9 @@
           text: '¿En qué fraccionamiento resides actualmente?',
           options: [
             { value: 'galaxia', label: 'Galaxia Cuautitlán', short: 'Galaxia' },
-            { value: 'bosques', label: 'Bosques', short: 'Bosques' },
-            { value: 'xaltipa',  label: 'Villas Xaltipa', short: 'Xaltipa' }
+            { value: 'bosques', label: 'Bosques de Cuautitlán', short: 'Bosques' },
+            { value: 'xaltipa',  label: 'Villas Xaltipa', short: 'Xaltipa' },
+            { value: 'otro',     label: 'Otro', short: 'Otro', quota: false }
           ] },
         { id: 'q2', type: 'single', label: 'Faltas completas de agua (7 días)',
           text: 'En estos últimos 7 días, ¿cuántas veces te faltó el agua por completo?',
@@ -972,49 +979,25 @@
             { value: '3_5',     label: '3 a 5 veces' },
             { value: 'mas_5',   label: 'Más de 5 veces' }
           ] },
-        { id: 'q4', type: 'single', label: 'Atributo más valorado',
-          text: '¿Qué valoras más al adquirir una cisterna?',
+        { id: 'q4', type: 'ranking', label: 'Ordenamiento de atributos',
+          text: 'Ordena del 1 al 4 los siguientes atributos según qué tanto los valoras al adquirir una cisterna (donde 1 es el que más valoras y 4 el que menos valoras):',
+          help: 'Asigna un lugar distinto a cada atributo: 1, 2, 3 y 4 sin repetir.',
           options: [
             { value: 'rapidez',   label: 'Rapidez en el tiempo de obra' },
             { value: 'limpia',    label: 'Instalación limpia y sin daño estructural' },
             { value: 'garantia',  label: 'Garantía por escrito' },
             { value: 'precio',    label: 'Precio y facilidades de pago' }
           ] },
-        { id: 'q5', type: 'single', label: 'Barrera principal',
-          text: '¿Cuál es el principal motivo por el cual aún no has instalado una cisterna?',
+        { id: 'q5', type: 'multi', label: 'Motivos de no instalación',
+          text: '¿Cuáles son los principales motivos por los cuales aún no has instalado una cisterna?',
+          help: 'Puedes marcar más de una opción.',
           options: [
             { value: 'liquidez',  label: 'Falta de liquidez o presupuesto' },
             { value: 'obras',     label: 'Miedo a obras largas o invasivas' },
             { value: 'proveedor', label: 'Falta de un proveedor confiable' },
             { value: 'espacio',   label: 'Falta de espacio en la vivienda' }
           ] },
-        { id: 'q6', type: 'single', label: 'Aceptación de 3 MSI', layout: 'list',
-          text: '¿Te interesaría adquirir un paquete de cisterna con facilidad de pago a 3 Meses Sin Intereses (MSI)?',
-          options: [
-            { value: 'definitivo', label: 'Sí, definitivamente' },
-            { value: 'tal_vez',    label: 'Tal vez, dependiendo del monto' },
-            { value: 'contado',    label: 'No, prefiero pago de contado o transferencia' },
-            { value: 'no_interes', label: 'No me interesa' }
-          ] },
-        { id: 'q7', type: 'single', label: 'Justicia del precio ($63,000 MXN)', layout: 'list',
-          text: 'En una escala del 1 al 5, ¿qué tan justo consideras un precio de $63,000 MXN por un paquete todo incluido (cisterna prefabricada de 4,800 L, excavación, bomba, filtro, nicho y 5 años de garantía)?',
-          options: [
-            { value: '1', label: '1 - Totalmente injusto' },
-            { value: '2', label: '2 - Poco justo' },
-            { value: '3', label: '3 - Justo' },
-            { value: '4', label: '4 - Muy justo' },
-            { value: '5', label: '5 - Totalmente justo' }
-          ] },
-        { id: 'q8', type: 'single', label: 'Autonomía de almacenamiento', layout: 'list',
-          text: 'Cuando se suspende el suministro de agua de la red, ¿cuánto tiempo te alcanza el agua que logras almacenar actualmente?',
-          options: [
-            { value: 'menos_24', label: 'Menos de 24 horas' },
-            { value: '1_2_dias', label: 'De 1 a 2 días' },
-            { value: '3_5_dias', label: 'De 3 a 5 días' },
-            { value: 'mas_5_dias', label: 'Más de 5 días' },
-            { value: 'sin_almacen', label: 'No almaceno agua / Me quedo sin servicio al instante' }
-          ] },
-        { id: 'q9', type: 'single', label: 'Intención de compra (6 meses)', layout: 'list',
+        { id: 'q6', type: 'single', label: 'Probabilidad de compra (6 meses)', layout: 'list',
           text: '¿Qué tan probable es que adquieras una cisterna en los próximos 6 meses?',
           options: [
             { value: 'muy',   label: 'Muy probable' },
@@ -1022,31 +1005,57 @@
             { value: 'poco',  label: 'Poco probable' },
             { value: 'nada',  label: 'Nada probable' }
           ] },
-        { id: 'q10', type: 'single', label: 'Esquema de pago preferido', layout: 'list',
-          text: '¿Qué esquema de pago se adapta mejor a tu presupuesto para iniciar la obra?',
+        { id: 'q7', type: 'single', label: 'Expectativa de precio', layout: 'list',
+          text: '¿Cuánto estarías dispuesto a pagar por un paquete de cisterna instalada y lista para funcionar?',
           options: [
-            { value: 'anticipo_65', label: '65% de anticipo y 35% al terminar la instalación (en 5 días)' },
-            { value: 'mitad_mitad', label: '50% de anticipo y 50% contra entrega' },
-            { value: 'msi_total',   label: 'Pago total diferido a 3 Meses Sin Intereses (MSI)' },
-            { value: 'contado',     label: 'Pago total de contado contra entrega' }
+            { value: 'menos_50',   label: 'Menos de $50,000 MXN' },
+            { value: 'entre_50_60', label: 'Entre $50,000 y $60,000 MXN' },
+            { value: 'entre_60_70', label: 'Entre $60,000 y $70,000 MXN' },
+            { value: 'mas_70',     label: 'Más de $70,000 MXN' }
+          ] },
+        { id: 'q8', type: 'single', label: 'Intención de compra ($63,000 MXN)', layout: 'list',
+          text: '¿Qué tan probable sería que adquirieras un paquete todo incluido (cisterna prefabricada de 4,800 L, excavación, bomba, filtro, nicho y 5 años de garantía) por un precio de $63,000 MXN?',
+          options: [
+            { value: 'muy',   label: 'Muy probable' },
+            { value: 'algo',  label: 'Algo probable' },
+            { value: 'poco',  label: 'Poco probable' },
+            { value: 'nada',  label: 'Nada probable' }
+          ] },
+        { id: 'q9', type: 'single', label: 'Aceptación de 3 MSI', layout: 'list',
+          text: '¿Te interesaría adquirir un paquete de cisterna con facilidad de pago a 3 Meses Sin Intereses (MSI)?',
+          options: [
+            { value: 'definitivo', label: 'Sí, definitivamente' },
+            { value: 'tal_vez',    label: 'Tal vez, dependiendo del monto' },
+            { value: 'contado',    label: 'No, prefiero pago de contado o transferencia' },
+            { value: 'no_interes', label: 'No me interesan los meses sin intereses' }
+          ] },
+        { id: 'q10', type: 'single', label: 'Autonomía de almacenamiento', layout: 'list',
+          text: 'Cuando se suspende el suministro de agua de la red, ¿cuánto tiempo te alcanza el agua que logras almacenar actualmente?',
+          options: [
+            { value: 'menos_24',    label: 'Menos de 24 horas' },
+            { value: '1_2_dias',   label: 'De 1 a 2 días' },
+            { value: '3_5_dias',   label: 'De 3 a 5 días' },
+            { value: 'mas_5_dias', label: 'Más de 5 días' },
+            { value: 'sin_almacen', label: 'No almaceno agua / Me quedo sin servicio al instante' }
           ] }
       ],
 
       /* Indicadores del protocolo. `reference` es el valor esperado
-         por el protocolo (pestaña 04) y solo se usa como referencia visual. */
+         por el protocolo (pestaña 04) y solo se usa como referencia visual.
+         P4 (ranking) y P5 (multi) se tabulan por atributo/motivo. */
       indicators: [
         { id: 'escasez',    short: 'Escasez',     label: 'Presenta escasez o baja presión de agua',
           question: 'q2', anyOf: ['1_2', '3_5', 'mas_5'], reference: 84.2 },
-        { id: 'cinco_dias', short: '5 días',      label: 'Valora la entrega en 5 días como factor #1',
-          question: 'q4', anyOf: ['rapidez'], reference: 80.8 },
-        { id: 'tarifa_2027', short: 'Tarifa 2027', label: 'Acepta ajuste tarifario 2027 ($63,000 MXN)',
-          question: 'q7', anyOf: ['3', '4', '5'], reference: 70.4 },
-        { id: 'interes',    short: 'Interés',     label: 'Interés alto en cisterna de concreto 4,800 L',
-          question: 'q9', anyOf: ['muy'], reference: 65.4 },
+        { id: 'rapidez',    short: 'Rapidez #1',  label: 'Ubica la rapidez de obra como atributo #1',
+          question: 'q4', anyOf: ['rapidez'], ranking: true, reference: 80.8 },
+        { id: 'intencion_63k', short: 'Intención $63k', label: 'Probable comprador del paquete a $63,000 MXN',
+          question: 'q8', anyOf: ['muy', 'algo'], reference: 70.4 },
+        { id: 'interes',    short: 'Interés',     label: 'Probable adquisición de cisterna en 6 meses',
+          question: 'q6', anyOf: ['muy'], reference: 65.4 },
         { id: 'freno_liquidez', short: 'Freno liquidez', label: 'Freno actual: falta de liquidez o presupuesto',
           question: 'q5', anyOf: ['liquidez'], reference: 61.2 },
         { id: 'msi',        short: '3 MSI',       label: 'Aceptaría el paquete con facilidad de pago a 3 MSI',
-          question: 'q6', anyOf: ['definitivo', 'tal_vez'], reference: 55.8 }
+          question: 'q9', anyOf: ['definitivo', 'tal_vez'], reference: 55.8 }
       ]
     }
   };
@@ -1120,8 +1129,11 @@
      4) MOTOR DE ESTADÍSTICAS (funciones puras)
      ============================================================ */
   const optionLabel = (q, v) => { const o = (q.options || []).find((x) => x.value === v); return o ? o.label : (v === undefined || v === null || v === '' ? '—' : String(v)); };
-  const hasAnswer = (r, q) => { const v = r.answers ? r.answers[q.id] : undefined; if (Array.isArray(v)) return v.length > 0; return v !== undefined && v !== null && v !== ''; };
-  const hits = (v, anyOf) => Array.isArray(v) ? v.some((x) => anyOf.indexOf(x) !== -1) : anyOf.indexOf(v) !== -1;
+  const hasAnswer = (r, q) => { const v = r.answers ? r.answers[q.id] : undefined; if (Array.isArray(v)) return v.length > 0; if (q.type === 'ranking') return !!(v && Object.keys(v).length); return v !== undefined && v !== null && v !== ''; };
+  const hits = (v, anyOf, ranking) => {
+    if (ranking) return !!(v && anyOf.some((o) => Number(v[o]) === 1));
+    return Array.isArray(v) ? v.some((x) => anyOf.indexOf(x) !== -1) : anyOf.indexOf(v) !== -1;
+  };
 
   function computeStats(responses, survey) {
     const qs = survey.questions;
@@ -1136,7 +1148,27 @@
     const questions = qs.map((q, idx) => {
       const rs = responses.filter((r) => hasAnswer(r, q));
       const item = { q, index: idx + 1, n: rs.length };
-      if (q.type === 'single' || q.type === 'multi') {
+      if (q.type === 'ranking') {
+        /* Tabulación de ranking: % de veces que cada atributo quedó en el puesto 1,
+           promedio de puesto (1 = el más valorado) y cruces por fraccionamiento. */
+        const counts = {}, sums = {};
+        q.options.forEach((o) => { counts[o.value] = 0; sums[o.value] = 0; });
+        rs.forEach((r) => { const v = r.answers[q.id] || {}; q.options.forEach((o) => { const pl = Number(v[o.value]); if (!isNaN(pl)) sums[o.value] += pl; }); });
+        const firsts = {}; q.options.forEach((o) => { firsts[o.value] = 0; });
+        rs.forEach((r) => { const v = r.answers[q.id] || {}; q.options.forEach((o) => { if (Number(v[o.value]) === 1) firsts[o.value]++; }); });
+        item.options = q.options.map((o) => ({ value: o.value, label: o.label, count: firsts[o.value], pct: pct(firsts[o.value], item.n), avgPlace: item.n ? sums[o.value] / item.n : 0 }));
+        item.ranking = true;
+        item.bySegment = {};
+        segIds.forEach((sg) => {
+          const sub = rs.filter((r) => r.answers[segQ.id] === sg);
+          const f = {}; q.options.forEach((o) => { f[o.value] = 0; });
+          sub.forEach((r) => { const v = r.answers[q.id] || {}; q.options.forEach((o) => { if (Number(v[o.value]) === 1) f[o.value]++; }); });
+          item.bySegment[sg] = { n: sub.length, counts: f, short: segShort[sg] };
+        });
+        item.segShort = segShort;
+        const sorted = [...item.options].sort((a, b) => b.count - a.count);
+        item.top = sorted[0]; item.second = sorted[1];
+      } else if (q.type === 'single' || q.type === 'multi') {
         const counts = {}; q.options.forEach((o) => { counts[o.value] = 0; });
         rs.forEach((r) => { const v = r.answers[q.id]; (Array.isArray(v) ? v : [v]).forEach((x) => { if (counts[x] === undefined) counts[x] = 0; counts[x]++; }); });
         item.options = Object.keys(counts).map((v) => ({ value: v, label: optionLabel(q, v), count: counts[v], pct: pct(counts[v], item.n) }));
@@ -1166,11 +1198,11 @@
       const q = qs.find((x) => x.id === ind.question);
       const qi = questions.find((x) => x.q.id === ind.question);
       const valid = responses.filter((r) => q && hasAnswer(r, q));
-      let k = 0; valid.forEach((r) => { if (hits(r.answers[q.id], ind.anyOf)) k++; });
+      let k = 0; valid.forEach((r) => { if (hits(r.answers[q.id], ind.anyOf, ind.ranking)) k++; });
       const bySeg = {};
       segIds.forEach((s) => {
         const sub = valid.filter((r) => r.answers[segQ.id] === s);
-        let ks = 0; sub.forEach((r) => { if (hits(r.answers[q.id], ind.anyOf)) ks++; });
+        let ks = 0; sub.forEach((r) => { if (hits(r.answers[q.id], ind.anyOf, ind.ranking)) ks++; });
         bySeg[s] = { n: sub.length, k: ks, pct: pct(ks, sub.length) };
       });
       return Object.assign({}, ind, { index: i + 1, n: valid.length, k, pct: pct(k, valid.length), ci: wilson(k, valid.length), bySegment: bySeg, segLabels, segShort });
@@ -1248,7 +1280,7 @@
     return n;
   };
   const countReal = () => STUDY.survey.questions.filter((q) => !q.filter).length;
-  const TYPE_LABEL = { single: 'Opción única', multi: 'Opción múltiple', scale: 'Escala', number: 'Numérica', text: 'Abierta' };
+  const TYPE_LABEL = { single: 'Opción única', multi: 'Opción múltiple', ranking: 'Ordenamiento (ranking)', scale: 'Escala', number: 'Numérica', text: 'Abierta' };
   const nz = (v) => (v === undefined || v === null ? '' : v);
 
   const Form = {
@@ -1269,11 +1301,35 @@
     answered(q) {
       const v = this.state.answers[q.id];
       if (q.type === 'multi') return Array.isArray(v) && v.length > 0;
+      if (q.type === 'ranking') return validRanking(q, v);
       if (q.type === 'number') return v !== undefined && v !== '' && !isNaN(Number(v));
       return v !== undefined && v !== null && v !== '';
     },
     set(qid, value) { this.state.answers[qid] = value; this.saveDraft(); }
   };
+
+  /* Un ranking es válido cuando cada opción recibió un puesto del 1 al N, sin repetir. */
+  function validRanking(q, v) {
+    if (!v || typeof v !== 'object') return false;
+    const places = q.options.map((o) => Number(v[o.value])).filter((x) => !isNaN(x));
+    if (places.length !== q.options.length) return false;
+    const seen = new Set(places);
+    return seen.size === places.length && places.every((x) => x >= 1 && x <= q.options.length);
+  }
+
+  function rankingHTML(q) {
+    const cur = Form.state.answers[q.id] || {};
+    const n = q.options.length;
+    const taken = (skip) => q.options.map((o) => Number((o.value === skip ? undefined : cur[o.value]))).filter((x) => !isNaN(x));
+    return '<div class="opts list ranking">' + q.options.map((o) => {
+      const val = cur[o.value] != null ? cur[o.value] : '';
+      let sel = '<select class="field-input rank-sel" name="' + q.id + '" id="' + q.id + '-' + o.value + '" data-opt="' + o.value + '">';
+      sel += '<option value="">Puesto…</option>';
+      for (let p = 1; p <= n; p++) sel += '<option value="' + p + '"' + (String(val) === String(p) ? ' selected' : '') + '>' + p + '</option>';
+      sel += '</select>';
+      return '<div class="opt rank-row"><label for="' + q.id + '-' + o.value + '"><span class="dot"></span>' + esc(o.label) + '</label>' + sel + '</div>';
+    }).join('') + '</div>';
+  }
 
   function optionsHTML(q) {
     const cur = Form.state.answers[q.id];
@@ -1297,6 +1353,7 @@
   function hintText(q, answered) {
     if (answered) return '';
     if (q.required === false) return 'Pregunta opcional: puedes continuar sin responder.';
+    if (q.type === 'ranking') return 'Asigna un puesto distinto (1 a ' + q.options.length + ') a cada atributo para continuar.';
     return (q.type === 'text' || q.type === 'number') ? 'Escribe tu respuesta para continuar.' : 'Selecciona una opción para continuar.';
   }
 
@@ -1308,7 +1365,8 @@
         (q.min != null ? ' min="' + q.min + '"' : '') + (q.max != null ? ' max="' + q.max + '"' : '') + (q.placeholder ? ' placeholder="' + esc(q.placeholder) + '"' : '') + '>';
     } else if (q.type === 'text') {
       body = '<textarea class="field-input" id="' + q.id + '" rows="3" placeholder="' + esc(q.placeholder || 'Escribe tu respuesta aquí…') + '">' + esc(nz(Form.state.answers[q.id])) + '</textarea>';
-    } else body = optionsHTML(q);
+    } else if (q.type === 'ranking') body = rankingHTML(q);
+    else body = optionsHTML(q);
     const dots = STUDY.survey.questions.map((_, j) => '<span class="dot-step' + (j < i ? ' done' : j === i ? ' active' : '') + '"></span>').join('');
     const stepLabel = q.filter ? 'Pregunta filtro' : 'Pregunta ' + displayIndex(i) + ' de ' + countReal();
     const tag = q.filter ? '<div class="filter-tag">Pregunta filtro</div>' : '';
@@ -1334,13 +1392,21 @@
   function rejectedHTML(q) {
     return '<div class="done"><div class="done-icon warn">' + icon('check') + '</div><div class="q-eyebrow" style="text-align:center">Encuesta finalizada</div>' +
       '<h3 class="q-text" style="text-align:center;font-size:1.35rem">Gracias por tu tiempo</h3>' +
-      '<p class="q-help" style="text-align:center">Este estudio está dirigido a integrantes de la comunidad Krea que aún no cuentan con cisterna instalada. Tu perfil no corresponde al público objetivo, por lo que esta entrevista termina aquí: <strong>tu respuesta no se registra</strong> en la base de datos.</p>' +
+      '<p class="q-help" style="text-align:center">Este estudio está dirigido a propietarios de vivienda que aún no cuentan con cisterna instalada. Tu perfil no corresponde al público objetivo, por lo que esta entrevista termina aquí: <strong>tu respuesta no se registra</strong> en la base de datos.</p>' +
       '<div class="btns"><button class="btn btn-gold" type="button" data-again>' + icon('clipboard') + 'Aplicar otra encuesta</button>' +
       '<button class="btn btn-primary" type="button" data-goto="resultados">' + icon('chart') + 'Ver resultados</button></div>' +
       (q ? '<p class="note">Descartada por: ' + esc(q.label || q.text) + '</p>' : '') + '</div>';
   }
 
-  const answerText = (q) => { const v = Form.state.answers[q.id]; return q.type === 'multi' ? ((v || []).map((x) => optionLabel(q, x)).join(', ') || '—') : optionLabel(q, v); };
+  const answerText = (q) => {
+    const v = Form.state.answers[q.id];
+    if (q.type === 'multi') return (v || []).map((x) => optionLabel(q, x)).join(', ') || '—';
+    if (q.type === 'ranking') {
+      const rows = (q.options || []).map((o) => ({ p: v && v[o.value], o })).filter((r) => r.p).sort((a, b) => a.p - b.p);
+      return rows.map((r) => r.p + 'º ' + r.o.label).join(' · ') || '—';
+    }
+    return optionLabel(q, v);
+  };
 
   function reviewHTML() {
     const qs = STUDY.survey.questions.filter((q) => !q.filter);
@@ -1417,7 +1483,7 @@
       return '<tr' + (isFilter ? ' style="background:#F8FAFC"' : '') + '><td class="c"><strong>' + num + '</strong></td><td><strong>' + esc(q.label || '') + '.</strong> ' + esc(q.text) + '</td><td>' + opts + '</td><td class="c muted">' + (isFilter ? 'Filtro' : TYPE_LABEL[q.type] || q.type) + '</td></tr>';
     }).join('');
     root.innerHTML = '<div class="table-wrap" style="margin-top:0"><table class="tbl tbl-compact"><thead><tr><th class="c" style="width:44px">#</th><th>Pregunta</th><th>Opciones de respuesta</th><th class="c">Tipo</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
-      '<p class="note">Listado generado automáticamente desde la configuración del cuestionario (versión v' + STUDY.survey.version + '). Las preguntas F1 y F2 son de filtro: si el encuestado no forma parte de la comunidad Krea o ya cuenta con cisterna, la encuesta termina y la respuesta no se cuenta en la muestra de 260.</p>';
+      '<p class="note">Listado generado automáticamente desde la configuración del cuestionario (versión v' + STUDY.survey.version + '). Las preguntas F1 y F2 son de filtro: si la vivienda no es propia o ya cuenta con cisterna, la encuesta termina y la respuesta no se cuenta en la muestra de 260.</p>';
   }
 
   /* ============================================================
@@ -1428,7 +1494,10 @@
   /* Cuota por fraccionamiento: reparte la meta exacta (260 → 87 + 87 + 86),
      de modo que la suma de las cuotas sea igual al total, sin redondeos arriba. */
   const quotaFor = (segId, S) => {
-    const segs = S.segIds; if (!segs.length) return STUDY.target;
+    /* Solo los fraccionamientos con cuota (quota: false en la opción la excluye,
+       p. ej. "Otro"): el total se reparte entre ellos y suma exacto la meta. */
+    const segs = S.segIds.filter((s) => { const o = S.segQ && S.segQ.options.find((x) => x.value === s); return !o || o.quota !== false; });
+    if (!segs.length) return STUDY.target;
     const base = Math.floor(STUDY.target / segs.length), resto = STUDY.target - base * segs.length;
     return base + (segs.indexOf(segId) < resto ? 1 : 0);
   };
@@ -1490,8 +1559,9 @@
     let body = '';
     if (it.options) {
       const max = Math.max.apply(null, it.options.map((o) => o.count));
-      body = it.options.map((o) => '<div class="bar-row"><div class="bar-label">' + esc(o.label) + '</div><div class="bar-track"><span class="bar-fill' + (o.count === max && max > 0 ? ' is-top' : '') + '" style="--w:' + o.pct + '%"></span></div><div class="bar-val">' + fmt1(o.pct) + '%<small>(' + o.count + ')</small></div></div>').join('');
-      if (q.type === 'single' || q.type === 'multi') body += crossTable(it);
+      body = it.options.map((o) => '<div class="bar-row"><div class="bar-label">' + esc(o.label) + (it.ranking ? ' <small class="muted">· lugar promedio ' + fmt1(o.avgPlace) + '</small>' : '') + '</div><div class="bar-track"><span class="bar-fill' + (o.count === max && max > 0 ? ' is-top' : '') + '" style="--w:' + o.pct + '%"></span></div><div class="bar-val">' + fmt1(o.pct) + '%<small>(' + o.count + ')</small></div></div>').join('');
+      if (it.ranking) body += '<p class="note">El porcentaje cuenta las veces que cada atributo fue ordenado en el <b>puesto 1</b> (el más valorado). El lugar promedio va de 1 (más valorado) a ' + (it.q.options.length) + '.</p>';
+      if (q.type === 'single' || q.type === 'multi' || q.type === 'ranking') body += crossTable(it);
     } else if (it.stats) {
       body = '<dl class="stat-dl"><div><dt>Media</dt><dd>' + fmt1(it.stats.mean) + '</dd></div><div><dt>Mediana</dt><dd>' + fmt1(it.stats.median) + '</dd></div><div><dt>Desv. estándar</dt><dd>' + fmt1(it.stats.sd) + '</dd></div><div><dt>Mín – Máx</dt><dd>' + fmt1(it.stats.min) + ' – ' + fmt1(it.stats.max) + '</dd></div></dl>';
       if (it.histogram) body += '<div style="margin-top:12px">' + Object.keys(it.histogram).map((v) => '<div class="bar-row"><div class="bar-label">' + esc(v) + '</div><div class="bar-track"><span class="bar-fill" style="--w:' + pct(it.histogram[v], it.n) + '%"></span></div><div class="bar-val">' + fmt1(pct(it.histogram[v], it.n)) + '%<small>(' + it.histogram[v] + ')</small></div></div>').join('') + '</div>';
@@ -1504,7 +1574,8 @@
   function interpretation(S) {
     const out = [];
     const segParts = S.segIds.map((s) => esc(S.bySegment[s].label) + ' ' + S.bySegment[s].count + ' (' + fmt1(pct(S.bySegment[s].count, S.n)) + '%)');
-    const missing = S.segIds.filter((s) => S.bySegment[s].count < quotaFor(s, S));
+    const quotaSegs = S.segIds.filter((s) => quotaFor(s, S) > 0);
+    const missing = quotaSegs.filter((s) => S.bySegment[s].count < quotaFor(s, S));
     out.push('<p><b>Muestra.</b> Se han registrado <b>' + S.n + '</b> encuestas de una meta de ' + STUDY.target + ' (' + fmt1(pct(S.n, STUDY.target)) + '%). Composición: ' + segParts.join(', ') + '.' +
       (missing.length ? ' Falta por completar la cuota en: ' + missing.map((s) => esc(S.bySegment[s].label) + ' (' + (quotaFor(s, S) - S.bySegment[s].count) + ' pendientes)').join(', ') + '.' : ' Las cuotas por fraccionamiento están completas.') + '</p>');
     out.push('<p><b>Precisión.</b> Con n = ' + S.n + ', el margen de error máximo al 95% de confianza es de ±' + fmt1(S.moe) + ' puntos porcentuales' + (S.n < STUDY.target ? ', por lo que los resultados deben leerse como preliminares' : '') + '. El intervalo de confianza (IC) de cada indicador es el rango donde se espera el valor real de la población con 95% de probabilidad.</p>');
@@ -1542,7 +1613,7 @@
       return '<tr><td class="nobrk">' + esc(r.folio || r.id) + '</td><td class="nobrk">' + esc(fmtDate(r.submittedAt)) + '</td>' +
         '<td>' + esc(p.nombre || '—') + '</td><td class="c">' + esc(p.edad != null ? p.edad : '—') + '</td><td class="c">' + esc(p.sexo || '—') + '</td>' +
         '<td class="nobrk">' + esc(p.telefono || '—') + '</td><td>' + esc(p.correo || '—') + '</td><td>' + esc(p.colonia || '—') + '</td>' +
-        qs.map((q) => { const v = r.answers ? r.answers[q.id] : undefined; return '<td>' + esc(Array.isArray(v) ? v.map((x) => optionLabel(q, x)).join(', ') : optionLabel(q, v)) + '</td>'; }).join('') + '</tr>';
+        qs.map((q) => '<td>' + esc(answerCSV(q, r.answers ? r.answers[q.id] : undefined)) + '</td>').join('') + '</tr>';
     }).join('');
     return '<details class="card card-pad panel" style="margin-top:16px" id="records-panel"><summary>Registros del levantamiento · ' + responses.length + '</summary><div class="panel-body">' +
       '<p class="note" style="margin-top:0">Datos de contacto capturados con consentimiento informado durante la entrevista, junto al folio de cada encuesta. Los registros se destruyen 25 días naturales después de cerrar el levantamiento.</p>' +
@@ -1572,7 +1643,8 @@
     const open = $$('#results-root details[open]').map((d) => d.id);
     if (!S.n) { root.innerHTML = emptyHTML() + dataPanelHTML(S); bindDataPanel(); return; }
     const last = latest(responses);
-    const segRows = S.segIds.map((s) => { const seg = S.bySegment[s]; const qs = quotaFor(s, S); return '<div class="seg-row"><span>' + esc(seg.label) + '</span><div class="mini"><span class="mini-fill" style="--w:' + Math.min(100, pct(seg.count, qs)) + '%"></span></div><b>' + seg.count + ' / ' + qs + '</b></div>'; }).join('') +
+    const segRows = S.segIds.map((s) => { const seg = S.bySegment[s]; const qs = quotaFor(s, S); const hasQuota = !!S.segQ.options.find((x) => x.value === s && x.quota !== false);
+      return '<div class="seg-row"><span>' + esc(seg.label) + '</span><div class="mini">' + (hasQuota ? '<span class="mini-fill" style="--w:' + Math.min(100, pct(seg.count, qs)) + '%"></span>' : '') + '</div><b>' + (hasQuota ? seg.count + ' / ' + qs : seg.count) + '</b></div>'; }).join('') +
       (S.noSegment.count ? '<div class="seg-row"><span>' + esc(S.noSegment.label) + '</span><div class="mini"><span class="mini-fill" style="--w:100%;background:#B42318"></span></div><b>' + S.noSegment.count + '</b></div>' : '');
     const complete = S.segIds.filter((s) => S.bySegment[s].count >= quotaFor(s, S)).length;
     let html = '<div class="grid-2">' +
@@ -1600,7 +1672,8 @@
     const ring = $('#status-ring'); if (!ring) return;
     ring.style.setProperty('--p', Math.min(100, pct(S.n, STUDY.target)) + '%');
     $('#status-count').textContent = S.n; $('#status-target').textContent = 'de ' + STUDY.target;
-    $('#status-segs').innerHTML = S.segIds.map((s) => { const seg = S.bySegment[s]; const qs = quotaFor(s, S); return '<div class="seg-row"><span>' + esc(seg.label) + '</span><div class="mini"><span class="mini-fill" style="--w:' + Math.min(100, pct(seg.count, qs)) + '%"></span></div><b>' + seg.count + '/' + qs + '</b></div>'; }).join('');
+    $('#status-segs').innerHTML = S.segIds.map((s) => { const seg = S.bySegment[s]; const qs = quotaFor(s, S); const hasQuota = !!S.segQ.options.find((x) => x.value === s && x.quota !== false);
+      return '<div class="seg-row"><span>' + esc(seg.label) + '</span><div class="mini">' + (hasQuota ? '<span class="mini-fill" style="--w:' + Math.min(100, pct(seg.count, qs)) + '%"></span>' : '') + '</div><b>' + (hasQuota ? seg.count + '/' + qs : seg.count) + '</b></div>'; }).join('');
     const last = S.n ? latest(responses) : null;
     $('#status-note').textContent = !S.n ? 'Aún no se ha registrado ninguna encuesta.' : 'Último registro: ' + fmtDate(last.submittedAt) + ' · Meta: ' + STUDY.target + ' encuestas (87 / 87 / 86 por fraccionamiento).';
     $('#status-mode').innerHTML = statusLineHTML();
@@ -1620,11 +1693,21 @@
      ============================================================ */
   const csvCell = (v) => { const s = String(nz(v)); return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
   const today = () => new Date().toISOString().slice(0, 10);
+  /* Serializa una respuesta para CSV/registros: multi → etiquetas unidas, ranking → '1=Rapidez; 2=…' */
+  function answerCSV(q, v) {
+    if (q.type === 'multi') return Array.isArray(v) ? v.map((x) => optionLabel(q, x)).join(' | ') : '';
+    if (q.type === 'ranking') {
+      if (!v) return '';
+      return (q.options || []).map((o) => (v[o.value] != null ? v[o.value] + '=' + o.label : null)).filter(Boolean).join(' | ');
+    }
+    return optionLabel(q, v);
+  }
+
   function buildCSV(list) {
     const qs = STUDY.survey.questions.filter((q) => !q.filter);
     const head = ['folio', 'id', 'fecha_envio', 'version_cuestionario', 'nombre', 'edad', 'sexo', 'telefono', 'correo', 'colonia'].concat(qs.map((q) => 'P' + (STUDY.survey.questions.indexOf(q) - 1) + '_' + slug(q.label || q.text)));
     const rows = list.map((r) => { const p = r.person || {};
-      return [r.folio || '', r.id, r.submittedAt || '', r.version || '', p.nombre || '', p.edad != null ? p.edad : '', p.sexo || '', p.telefono || '', p.correo || '', p.colonia || ''].concat(qs.map((q) => { const v = r.answers ? r.answers[q.id] : undefined; return Array.isArray(v) ? v.map((x) => optionLabel(q, x)).join(' | ') : optionLabel(q, v); })); });
+      return [r.folio || '', r.id, r.submittedAt || '', r.version || '', p.nombre || '', p.edad != null ? p.edad : '', p.sexo || '', p.telefono || '', p.correo || '', p.colonia || ''].concat(qs.map((q) => answerCSV(q, r.answers ? r.answers[q.id] : undefined))); });
     return '\ufeff' + [head].concat(rows).map((row) => row.map(csvCell).join(',')).join('\r\n');
   }
   const exportJSON = () => ({ exportedAt: new Date().toISOString(), study: 'OROMEX · Investigación de Mercados y Escalamiento · UFI', surveyVersion: STUDY.survey.version, questions: STUDY.survey.questions, notes: Store.notes(), responses: Store.responses() });
@@ -1775,7 +1858,13 @@
     root.addEventListener('change', (e) => {
       const el = e.target, st = Form.state; if (!st || st.step < 0) return;
       const q = STUDY.survey.questions[st.step]; if (!q || el.name !== q.id) return;
-      Form.set(q.id, el.type === 'checkbox' ? $$('input[name="' + q.id + '"]:checked', root).map((x) => x.value) : el.value);
+      if (q.type === 'ranking') {
+        const v = Object.assign({}, st.answers[q.id]);
+        $$('select.rank-sel', root).forEach((sel) => { v[sel.getAttribute('data-opt')] = sel.value ? Number(sel.value) : undefined; });
+        Form.set(q.id, v);
+      } else {
+        Form.set(q.id, el.type === 'checkbox' ? $$('input[name="' + q.id + '"]:checked', root).map((x) => x.value) : el.value);
+      }
       updateStepState(q);
     });
     root.addEventListener('input', (e) => {
